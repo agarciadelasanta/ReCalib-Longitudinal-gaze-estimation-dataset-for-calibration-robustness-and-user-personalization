@@ -3,7 +3,9 @@
 A single image is labelled with MediaPipe's canonical face, whose size is fixed, so the depth of the
 head and gaze origin is off by a per-user factor: larger faces are placed too close, smaller ones too
 far. With several images of the same user this factor can be estimated, because the visible iris
-diameter varies little between adults (about 11.7 mm):
+diameter varies little between adults (about 11.7 mm, the value MediaPipe Iris also uses for
+depth estimation: Google Research, "MediaPipe Iris: Real-time iris tracking & depth estimation",
+2020, https://research.google/blog/mediapipe-iris-real-time-iris-tracking-depth-estimation/):
 
     factor = median over the user's images of  (f * 11.7 mm / iris diameter in px) / origin depth
 
