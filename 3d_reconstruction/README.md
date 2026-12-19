@@ -76,7 +76,7 @@ The coordinate frame is the camera frame in mm: +x towards the right of the imag
 
 ## Face scale from several images of the same user
 
-MediaPipe fits a canonical face of fixed size, so with one image the depth of the head and gaze origin is off by a factor that depends on the person: larger faces are placed too close, smaller ones too far. The visible iris diameter varies little between adults (about 11.7 mm). With several images of the same user, the factor is
+MediaPipe fits a canonical face of fixed size, so with one image the depth of the head and gaze origin is off by a factor that depends on the person: larger faces are placed too close, smaller ones too far. The visible iris diameter varies little between adults (about 11.7 mm [2–5], the value MediaPipe Iris also uses for depth estimation [1]). With several images of the same user, the factor is
 
 ```
 factor = median over the user's images of  (f × 11.7 mm / iris diameter in px) / origin depth (one-image method)
@@ -101,6 +101,18 @@ python -m recalib_reconstruction.face_scale --labels labels_one_image.csv --setu
 | Gaze origin, lateral (median) | 2.6 mm | 2.6 mm |
 | Gaze origin, depth (median; p5 to p95) | +3.3% (−5.3 to +11.4%) | +0.8% (−5.6 to +6.2%) |
 | Gaze vector, angle to the same target (median / p95) | 0.97° / 2.49° | 0.63° / 1.64° |
+
+### References
+
+[1] Google Research (2020, August 6). MediaPipe Iris: Real-time iris tracking & depth estimation. Google Research Blog. https://research.google/blog/mediapipe-iris-real-time-iris-tracking-depth-estimation/
+
+[2] Baumeister, M., Terzi, E., Ekici, Y., & Kohnen, T. (2004). Comparison of manual and automated methods to determine horizontal corneal diameter. *Journal of Cataract and Refractive Surgery*, 30(2), 374–380. https://doi.org/10.1016/j.jcrs.2003.06.004
+
+[3] Rüfer, F., Schröder, A., & Erb, C. (2005). White-to-white corneal diameter: normal values in healthy humans obtained with the Orbscan II topography system. *Cornea*, 24(3), 259–261. https://doi.org/10.1097/01.ico.0000148312.01805.53
+
+[4] Hashemi, H., Khabazkhoob, M., Emamian, M. H., Shariati, M., Yekta, A., & Fotouhi, A. (2015). White-to-white corneal diameter distribution in an adult population. *Journal of Current Ophthalmology*, 27(1–2), 21–24. https://doi.org/10.1016/j.joco.2015.09.001
+
+[5] Bergmanson, J. P., & Martinez, J. G. (2017). Size does matter: what is the corneo-limbal diameter? *Clinical and Experimental Optometry*, 100(5), 522–528. https://doi.org/10.1111/cxo.12583
 
 ## Tests
 
